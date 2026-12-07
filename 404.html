@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ARTORA — بازگشت به گالری / Returning to the gallery</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F0E0C'/%3E%3Cpath d='M18 46 L32 16 L46 46 Z' fill='none' stroke='%23C9A227' stroke-width='3'/%3E%3C/svg%3E">
+<script>(function(){
+  var seg = location.pathname.split('/').filter(Boolean);
+  var root = seg.length ? '/' + seg[0] + '/' : '/';
+  var rest = location.pathname.slice(root.length).replace(/\/+$/, '');
+  if (!rest || /[.][a-z0-9]{2,5}$/i.test(rest)) return;
+  location.replace(root + '#/' + rest + location.search);
+})();</script>
+<style>
+  html,body{height:100%;margin:0;background:#080706;color:#EFE9DC;
+    font-family:'Vazirmatn',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background-image:radial-gradient(900px 500px at 80% -10%,rgba(201,162,39,.14),transparent 66%)}
+  .w{height:100%;display:grid;place-items:center;text-align:center;padding:24px}
+  .m{width:56px;height:56px;margin:0 auto 22px;border:1px solid rgba(201,162,39,.5);display:grid;place-items:center;
+     color:#C9A227;transform:rotate(45deg)}
+  .m span{transform:rotate(-45deg);font-family:Georgia,serif;font-size:22px}
+  h1{font-family:Georgia,serif;font-weight:400;letter-spacing:.34em;font-size:20px;color:#F6EBCC;margin:0 0 10px}
+  p{color:rgba(239,233,220,.66);font-size:13.5px;line-height:1.9;margin:0 0 22px}
+  a{display:inline-block;padding:13px 26px;background:linear-gradient(104deg,#8A6A26,#C9A227 30%,#F2E3B4 55%,#C9A227 80%);
+    color:#12100C;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em}
+</style>
+</head>
+<body>
+  <div class="w"><div>
+    <div class="m"><span>A</span></div>
+    <h1>ARTORA</h1>
+    <p>این نشانی در گالری پیدا نشد؛ در حال بازگشت به صفحهٔ اصلی…<br>This address is not in the gallery — returning you home…</p>
+    <a href="./">ورود به گالری / Enter the gallery</a>
+  </div></div>
+</body>
+</html>

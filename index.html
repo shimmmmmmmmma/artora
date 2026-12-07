@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARTORA — پلتفرم جهانی هنر | Global Art Platform</title>
+<meta name="description" content="ARTORA — دموی زندهٔ پلتفرم جهانی هنر: هشت فضای هنری، اتاق کارشناسان، بازار و مراقبت اثر، چاپ فاین‌آرت، آرشیو میراث فرهنگی؛ ۱۱ زبان، قیمت‌ها به تومان. Live demo of ARTORA, a global art platform.">
+<meta property="og:title" content="ARTORA — پلتفرم جهانی هنر / Global Art Platform">
+<meta property="og:description" content="دموی زندهٔ ARTORA: هشت فضای هنری، ۱۱ زبان، قیمت‌ها به تومان. / Live demo of ARTORA: eight art spaces, 11 languages, prices in toman.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shimmmmmmmmma.github.io/artora/img/site/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="apple-touch-icon" href="img/site/apple-touch.png">
+<link rel="canonical" href="https://shimmmmmmmmma.github.io/artora/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="ARTORA">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F0E0C'/%3E%3Cpath d='M18 46 L32 16 L46 46 Z' fill='none' stroke='%23C9A227' stroke-width='3'/%3E%3Ccircle cx='32' cy='38' r='3' fill='%23B4703B'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nastaliq-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/main.css?v=mxce4fom">
+<link rel="stylesheet" href="css/arcade.css?v=mxce4fom">
+<link rel="stylesheet" href="css/depth.css?v=mxce4fom">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"ARTORA","url":"https://artora.art","logo":"https://artora.art/icon.svg",
+"description":"Global art platform: artists, collections, experts, market, shops, print studio and cultural heritage.",
+"sameAs":["https://www.instagram.com/","https://www.linkedin.com/"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"ARTORA","url":"https://artora.art",
+"potentialAction":{"@type":"SearchAction","target":"https://artora.art/works?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+</head>
+<body data-demo-mode="static">
+<a class="skip" href="#main">پرش به محتوا / Skip to content</a>
+<div id="app">
+  <div class="boot">
+    <div class="boot-mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="54" height="54"><path d="M22 76 L50 22 L78 76 Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="62" r="3.4" fill="currentColor"/></svg>
+    </div>
+    <div class="boot-word">ARTORA</div>
+    <div class="boot-bar"><i></i></div>
+  </div>
+</div>
+<noscript><div style="padding:40px;font-family:sans-serif">برای مشاهدهٔ این دمو جاوااسکریپت را فعال کنید. / Please enable JavaScript.</div></noscript>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/ScrollToPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+
+<!-- ============ static demo shim (GitHub Pages) ============ -->
+<script>
+(function () {
+  window.ARTORA_STATIC = true;
+  const STATIC = 'static/data/';
+  const enc = s => encodeURIComponent(s).replace(/%/g, '_');
+
+  /* ---- tiny mock of the Express API, answered from prerendered JSON ---- */
+  const key = (p) => {
+    if (p === '/api/bootstrap') return 'bootstrap';
+    if (p.startsWith('/api/admin/overview')) return 'admin-overview';
+    if (p.startsWith('/api/works/')) return 'works-' + decodeURIComponent(p.slice('/api/works/'.length).split('?')[0]);
+    if (p.startsWith('/api/works')) {
+      const q = new URLSearchParams(p.split('?')[1] || '');
+      const page = q.get('page');
+      if (q.get('q')) return 'search--' + enc(q.get('q').toLowerCase().trim());   /* handled specially below */
+      if (page && page !== '1') return 'works--page' + page;
+      return 'works--' + [q.get('category') || 'all', q.get('status') || 'all', q.get('sort') || 'curated'].join('_');
+    }
+    if (p.startsWith('/api/artists/')) return 'artists-' + p.slice('/api/artists/'.length).split('?')[0];
+    if (p.startsWith('/api/artists')) return 'artists';
+    if (p.startsWith('/api/collections')) return 'collections';
+    if (p.startsWith('/api/experts')) return 'experts';
+    if (p.startsWith('/api/heritage')) return 'heritage';
+    if (p.startsWith('/api/journal')) return 'journal';
+    if (p.startsWith('/api/shop')) return 'shop';
+    if (p.startsWith('/api/memberships')) return 'memberships';
+    if (p.startsWith('/api/search')) {
+      const q = (new URLSearchParams(p.split('?')[1] || '').get('q') || '').toLowerCase().trim();
+      return 'search--' + enc(q);
+    }
+    return null;
+  };
+
+
+  /* ---------------------------------------------------------------------------
+     local demo API for the static build: filtering, sorting and search happen
+     in the browser, from the prerendered payloads. Without this, a category or
+     price sort silently returned an unrelated prerendered page.
+     --------------------------------------------------------------------------- */
+  const API = (function () {
+    const cache = {};
+    const getJSON = async (name) => {
+      if (cache[name]) return cache[name];
+      const r = await origFetch(STATIC + name + '.json').catch(() => null);
+      cache[name] = r && r.ok ? await r.json() : null;
+      return cache[name];
+    };
+    const norm = v => String(v == null ? '' : v).toLowerCase()
+      .replace(/[ي]/g, 'ی').replace(/[ك]/g, 'ک')
+      .replace(/[‌‏‎]/g, ' ').replace(/[ً-ْ]/g, '')
+      .replace(/s+/g, ' ').trim();
+    const txt = v => typeof v === 'string' ? v : (v && typeof v === 'object' ? Object.values(v).join(' ') : String(v == null ? '' : v));
+    const haystack = w => norm([txt(w.title), txt(w.artistName), txt(w.medium), txt(w.origin), txt(w.category), txt(w.museum), txt(w.style), (w.tags || []).join(' ')].join(' | '));
+    /* convert to one yardstick so mixed USD/EUR/AED prices sort correctly */
+    const usd = w => {
+      const v = w.price || 0, c = w.currency || 'USD';
+      return c === 'EUR' ? v / 0.92 : c === 'AED' ? v / 3.67 : c === 'IRR' ? v / 920000 : v;
+    };
+
+    async function all() {
+      const w = await getJSON('works');
+      return (w && w.items) || [];
+    }
+
+    async function worksList(qs) {
+      const q = new URLSearchParams(qs);
+      let items = await all();
+      const facets = ((await getJSON('works')) || {}).facets || {};
+      const cat = q.get('category'); if (cat && cat !== 'all') items = items.filter(w => w.category === cat);
+      const st = q.get('status'); if (st && st !== 'all') items = items.filter(w => w.status === st);
+      const needle = norm(q.get('q') || ''); if (needle) { const words = needle.split(' ').filter(Boolean); items = items.filter(w => { const h = haystack(w); return words.every(x => h.includes(x)); }); }
+      const sort = q.get('sort') || 'curated';
+      items = items.slice();
+      if (sort === 'price-asc') items.sort((a, b) => usd(a) - usd(b));
+      else if (sort === 'price-desc') items.sort((a, b) => usd(b) - usd(a));
+      else if (sort === 'new') items.sort((a, b) => (b.year || 0) - (a.year || 0));
+      else if (sort === 'popular') items.sort((a, b) => (b.views || 0) - (a.views || 0));
+      const per = Number(q.get('per') || 24), page = Number(q.get('page') || 1);
+      return { total: items.length, page, per, facets, items: items.slice((page - 1) * per, page * per) };
+    }
+
+    async function search(q, locale) {
+      const needle = norm(q || '');
+      const empty = { query: q || '', tookMs: 1, counts: { works: 0, artists: 0, articles: 0 }, results: { works: [], artists: [], articles: [] } };
+      if (!needle) return empty;
+      const words = needle.split(' ').filter(Boolean);
+      const boot = (await getJSON('bootstrap')) || {};
+      const items = await all();
+      const match = (obj, fields) => { const h = norm(fields.map(f => txt(obj[f])).join(' ')); return words.every(x => h.includes(x)); };
+      const works = items.filter(w => match(w, ['title', 'artistName', 'medium', 'origin', 'category', 'museum', 'style', 'tags'])).slice(0, 12);
+      const artists = (boot.artists || []).filter(a => match(a, ['name', 'origin', 'disciplines', 'bio'])).slice(0, 6);
+      const articles = (boot.articles || []).filter(a => match(a, ['title', 'excerpt', 'tag', 'body'])).slice(0, 5);
+      return { query: q || '', tookMs: 1, locale: locale || 'fa', counts: { works: works.length, artists: artists.length, articles: articles.length }, results: { works, artists, articles } };
+    }
+
+    async function workOne(id) {
+      const all2 = await all();
+      const hit = all2.find(w => String(w.id) === String(id));
+      if (hit) return hit;
+      const direct = await getJSON('works-' + id);
+      if (direct) return direct;
+      const boot = (await getJSON('bootstrap')) || {};
+      return (boot.works || []).find(w => String(w.id) === String(id)) || null;
+    }
+
+    return { worksList, search, workOne };
+  })();
+
+  const json = (body, status) => ({
+    ok: (status || 200) < 400, status: status || 200,
+    json: async () => body
+  });
+
+  const ANSWERS = {
+    '/api/inquiries': b => ({ ok: true, id: 'INQ-' + Date.now().toString(36).toUpperCase(), sla: 'demo' }),
+    '/api/bookings': b => ({ ok: true, id: 'BKG-' + Date.now().toString(36).toUpperCase() }),
+    '/api/orders': b => ({ ok: true, order: { id: 'ORD-' + Date.now().toString(36).toUpperCase(), ...(b || {}) } }),
+    '/api/subscribe': b => ({ ok: true, count: 1 })
+  };
+
+  const store = { inquiries: [], bookings: [], orders: [], subscribers: [] };
+  try { Object.assign(store, JSON.parse(localStorage.getItem('artora:demo-forms') || '{}')); } catch (e) {}
+  const saveStore = () => { try { localStorage.setItem('artora:demo-forms', JSON.stringify(store)); } catch (e) {} };
+
+  const origFetch = window.fetch.bind(window);
+
+  /* NOT async itself: it must return a Promise, never an AsyncFunction (older parsers choke on top-level await patterns inside big blocks) */
+  window.fetch = function (input, init) {
+    return handle(input, init);
+  };
+
+  async function handle(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = ((init && init.method) || 'GET').toUpperCase();
+    const p = url.replace(/^https?:\/\/[^/]+/, '');
+    const clean = p.split('?')[0];
+
+    /* writes: pretend-success + keep them locally so the data panel has something to show */
+    if (ANSWERS[clean]) {
+      let body = {};
+      try { body = JSON.parse((init && init.body) || '{}'); } catch (e) {}
+      const res = ANSWERS[clean](body);
+      if (clean === '/api/inquiries' && body.name) { store.inquiries.push({ ...body, id: res.id, at: new Date().toISOString() }); saveStore(); }
+      if (clean === '/api/bookings' && body.name) { store.bookings.push({ ...body, id: res.id, at: new Date().toISOString() }); saveStore(); }
+      if (clean === '/api/orders') { store.orders.push({ ...(res.order || {}), at: new Date().toISOString() }); saveStore(); }
+      if (clean === '/api/subscribe' && body.email) { store.subscribers.push({ email: body.email }); saveStore(); }
+      return json(res, 201);
+    }
+
+    /* reads: prerendered payloads */
+    if (clean.startsWith('/api/')) {
+      if (clean === '/api/admin/overview') {
+        return json({
+          ...(await origFetch('static/data/admin-overview.json').then(r => r.json()).catch(() => ({}))),
+          inquiries: store.inquiries, bookings: store.bookings, orders: store.orders,
+          subscribers: store.subscribers.length,
+          totals: { inquiries: store.inquiries.length, bookings: store.bookings.length, orders: store.orders.length, revenue: 0, revenueCurrency: 'USD' }
+        });
+      }
+      if (clean === '/api/events') return json({ ok: true });
+      /* the catalogue is filtered/sorted/paged in the browser, from the prerendered set */
+      if (clean === '/api/works') {
+        const qs = p.split('?')[1] || '';
+        if (new URLSearchParams(qs).get('per') === '48' || !new URLSearchParams(qs).get('per')) {
+          const allW = await API.worksList(qs.replace(/(^|&)per=d+/, ''));
+          const per = Number(new URLSearchParams(qs).get('per') || 24);
+          return json(Object.assign({}, allW, { per, items: allW.items.length ? allW.items : [] }));
+        }
+        return json(await API.worksList(qs));
+      }
+      if (clean === '/api/search') {
+        const qs2 = new URLSearchParams(p.split('?')[1] || '');
+        return json(await API.search(qs2.get('q') || '', qs2.get('locale') || 'fa'));
+      }
+      if (clean.startsWith('/api/works/')) {
+        const id = clean.slice('/api/works/'.length);
+        const w = await API.workOne(id);
+        return w ? json(w) : json({ error: 'not_found' }, 404);
+      }
+
+      const k = key(p);
+      if (k) {
+        const r = await origFetch('static/data/' + k + '.json');
+        if (r.ok) return json(await r.json());
+        /* graceful fallback: unsupported query → sensible empty payload (never a 500-looking error) */
+        if (clean === '/api/search') return json({ query: '', tookMs: 1, counts: { works: 0, artists: 0, articles: 0 }, results: { works: [], artists: [], articles: [] } });
+        if (clean === '/api/works') return json({ total: 0, page: 1, per: 24, facets: {}, items: [] });
+        return json({ error: 'not_available_in_static_demo' }, 404);
+      }
+      return json({ error: 'not_available_in_static_demo' }, 404);
+    }
+    return origFetch(input, init);
+  };
+
+  /* GitHub Pages has no SPA fallback for /works/w123 → normalise deep links to hash routes */
+  (function deepLink() {
+    const m = location.pathname.match(/\/(works\/[^/]+|artists\/[^/]+|journal\/[^/]+)\/?$/);
+    if (m && !location.hash) {
+      const base = location.pathname.slice(0, location.pathname.length - m[0].length + 1); /* keep the repo sub-path */
+      location.replace(base + '#/' + m[1]);
+    }
+  })();
+})();
+</script>
+<script src="js/i18n.js?v=mxce4fom"></script>
+<script src="js/ui.js?v=mxce4fom"></script>
+<script src="js/app.js?v=mxce4fom"></script>
+<script src="js/motion.js?v=mxce4fom"></script>
+<script src="js/depth.js?v=mxce4fom"></script>
+</body>
+</html>
